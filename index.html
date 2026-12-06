@@ -81,7 +81,7 @@ h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.05}
   </div>
   <div class="card"><h2>3. Choisis un pays</h2><div class="clist" id="clist"></div>
    <div class="go"><button id="bRnd">Aléatoire</button><button class="pri" id="bStart" disabled>Début</button></div></div>
-  <p style="color:var(--mute);font-size:13px">Jeu original inspiré des jeux de grande stratégie. Noms historiques réels, frontières simplifiées. Mode solo contre l'IA ; la partie est sauvegardée sur cet appareil.</p>
+  <p style="color:var(--mute);font-size:13px">Jeu original inspiré des jeux de grande stratégie. Noms historiques réels, frontières simplifiées. Mode solo contre l'IA ; la partie est sauvegardée sur cet appareil. Le jeu se met à jour tout seul à chaque ouverture. Version 1.1.</p>
  </div>
 </section>
 
@@ -992,7 +992,7 @@ let lastSheet='';
 function renderSheetLite(){const a=S.A.find(x=>x.id===ui.sel.id);if(!a){ui.sel=null;renderSheet();return}const sig=JSON.stringify([a.u,Math.round(a.dmg),a.at,a.mv&&Math.round(a.mv.el)]);if(sig!==lastSheet){lastSheet=sig;renderSheet()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});
 window.__dbg=()=>({S,M});
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}}
 setupInput();
 load();
 }
