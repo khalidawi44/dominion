@@ -1,0 +1,44 @@
+name: Publier le jeu
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Générer les cartes
+        run: npm install --no-audit --no-fund && node tools/gen.js
+      - name: Générer les icônes
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin
+          mkdir -p icons
+          for n in 180 192 512; do rsvg-convert -w $n -h $n icon.svg -o icons/icon-$n.png; done
+      - name: Assembler le site
+        run: |
+          mkdir -p _site
+          cp -r index.html maps.json manifest.webmanifest sw.js icon.svg icons _site/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

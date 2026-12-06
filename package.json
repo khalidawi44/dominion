@@ -1,0 +1,14 @@
+{
+  "name": "dominion-empire",
+  "private": true,
+  "description": "Dominion Empire : jeu de grande stratégie en temps réel (appli web installable)",
+  "scripts": { "maps": "node tools/gen.js" },
+  "devDependencies": {
+    "d3-delaunay": "6.0.6",
+    "d3-geo": "3.1.2",
+    "polygon-clipping": "0.15.7",
+    "simplify-js": "1.2.4",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  }
+}
