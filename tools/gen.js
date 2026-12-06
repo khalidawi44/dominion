@@ -106,8 +106,27 @@ for (const [key, m] of Object.entries(maps)) {
   if (nc > 1) {
     for (let c = 1; c < nc; c++) console.log(key, 'isolé:', provs.filter((p, i) => comp[i] === c).map(p => p.n).join(', '));
   }
+  // frontières : arête de Voronoï partagée, coupée à la terre
+  const E = [];
+  for (let i = 0; i < pts.length; i++) {
+    const ci = vor.cellPolygon(i);
+    for (const j of del.neighbors(i)) {
+      if (j < i) continue;
+      const cj = vor.cellPolygon(j);
+      const com = [];
+      for (const p of ci) for (const q of cj) if (Math.abs(p[0]-q[0]) < 0.01 && Math.abs(p[1]-q[1]) < 0.01 && !com.some(c => Math.abs(c[0]-p[0]) < 0.01 && Math.abs(c[1]-p[1]) < 0.01)) com.push(p);
+      if (com.length < 2) continue;
+      const [a, b] = com; const N = 30; let runs = [], cur = null;
+      for (let k = 0; k <= N; k++) {
+        const x = a[0] + (b[0]-a[0]) * k / N, y = a[1] + (b[1]-a[1]) * k / N;
+        if (pip([x, y], landRings)) { if (!cur) { cur = [[x, y]]; runs.push(cur); } else cur.push([x, y]); } else cur = null;
+      }
+      const d = runs.filter(r => r.length > 1).map(r => 'M' + R(r[0][0]) + ',' + R(r[0][1]) + 'L' + R(r[r.length-1][0]) + ',' + R(r[r.length-1][1])).join('');
+      if (d) E.push([i, j, d]);
+    }
+  }
   const landD = land.map(poly => poly.map(r => 'M' + r.slice(0, -1).map(p => R(p[0]) + ',' + R(p[1])).join('L') + 'Z').join('')).join('');
-  result.maps[key] = { name: m.name, W, H, land: landD, p: provs };
+  result.maps[key] = { name: m.name, W, H, land: landD, p: provs, e: E };
   console.log(key, W, H, provs.length, 'provs; empty:', provs.filter(p => !p.d).map(p => p.n).join(','), 'size', JSON.stringify(result.maps[key]).length);
 }
 fs.writeFileSync(require('path').join(__dirname, '..', 'maps.json'), JSON.stringify(result));

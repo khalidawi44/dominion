@@ -35,6 +35,7 @@ h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.05}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
 </head>
 <body>
 
@@ -81,7 +82,7 @@ h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.05}
   </div>
   <div class="card"><h2>3. Choisis un pays</h2><div class="clist" id="clist"></div>
    <div class="go"><button id="bRnd">Aléatoire</button><button class="pri" id="bStart" disabled>Début</button></div></div>
-  <p style="color:var(--mute);font-size:13px">Jeu original inspiré des jeux de grande stratégie. Noms historiques réels, frontières simplifiées. Mode solo contre l'IA ; la partie est sauvegardée sur cet appareil. Le jeu se met à jour tout seul à chaque ouverture. Version 1.1.</p>
+  <p style="color:var(--mute);font-size:13px">Jeu original inspiré des jeux de grande stratégie. Noms historiques réels, frontières simplifiées. Mode solo contre l'IA ; la partie est sauvegardée sur cet appareil. Le jeu se met à jour tout seul à chaque ouverture. Version 1.2.</p>
  </div>
 </section>
 
@@ -115,17 +116,18 @@ h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.05}
 .boom{animation:boom 1s infinite}
 @keyframes boom{50%{opacity:.25}}
 #toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(15,21,24,.92);border:1px solid var(--brass);border-radius:20px;padding:8px 14px;font:600 14px 'Barlow Condensed';z-index:4;max-width:92%;text-align:center;pointer-events:none;transition:opacity .3s}
-.zb{position:absolute;right:8px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.zb{position:absolute;left:8px;bottom:10px;opacity:.85;display:flex;flex-direction:column;gap:6px;z-index:3}
 .zb button{width:44px;padding:0;background:rgba(21,28,32,.85)}
 </style>
 <section id="game" class="hide">
  <header id="top">
-  <div class="t1"><span class="flag" id="hFlag"></span><span id="hName"></span><span class="day" id="hDay"></span>
+  <div class="t1"><span id="hFlag"></span><b id="hName"></b>
+   <span class="day"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9a45a" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3,10h18M8,3v4M16,3v4"/></svg><b id="hD">1</b><span class="nx">Prochain jour dans <b id="hN"></b></span></span>
    <div class="spd" id="spd"><button data-s="0" aria-label="Pause">II</button><button data-s="1" class="on">x1</button><button data-s="2">x2</button><button data-s="4">x4</button></div></div>
   <div class="rbar" id="rbar"></div>
  </header>
  <div id="mapbox">
-  <svg id="map"><g id="vp"><rect id="seab" fill="url(#waves)"/><g id="gp"></g><path id="selp"/><path id="tgtp"/><g id="gl"></g><g id="gc"></g><g id="gm"></g><g id="gb"></g><g id="ga"></g></g></svg>
+  <svg id="map"><defs id="sprdefs"></defs><g id="vp"><rect id="seab" fill="url(#waves)"/><path id="coast"/><path id="land" fill="url(#terrain)"/><g id="gp"></g><g id="gr"></g><g id="gbd"></g><path id="selp"/><path id="tgtp"/><g id="gl"></g><g id="gc"></g><g id="gm"></g><g id="gb"></g><g id="ga"></g></g></svg>
   <div id="toast" style="opacity:0"></div>
   <div class="zb"><button id="zIn" aria-label="Zoomer">+</button><button id="zOut" aria-label="Dézoomer">−</button><button id="zMe" aria-label="Centrer sur ma capitale">⌂</button></div>
  </div>
@@ -192,7 +194,12 @@ h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.05}
 
 <svg width="0" height="0" style="position:absolute">
  <defs>
-  <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="#2c5662"/><path d="M0 16q10-6 20 0t20 0" fill="none" stroke="#35656f" stroke-width="1.2"/></pattern>
+  <pattern id="waves" width="46" height="26" patternUnits="userSpaceOnUse"><rect width="46" height="26" fill="#4b8fa4"/><path d="M0 18q11.5-7 23 0t23 0" fill="none" stroke="#5aa0b4" stroke-width="1.4"/><path d="M-11 6q11.5-6 23 0t23 0t23 0" fill="none" stroke="#56998d" stroke-opacity=".35" stroke-width="1"/></pattern>
+  <pattern id="terrain" width="256" height="256" patternUnits="userSpaceOnUse"><image id="terrainImg" width="256" height="256" href=""/></pattern>
+  <linearGradient id="flagShade" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+  <symbol id="city" viewBox="0 0 32 24"><path d="M2,22V13l5,-4 5,4v9Z" fill="#e9e0c9" stroke="#5a4a32"/><path d="M10,22V10l6,-6 6,6v12Z" fill="#f4ecd6" stroke="#5a4a32"/><path d="M20,22V14l5,-4 5,4v8Z" fill="#e3d8bc" stroke="#5a4a32"/><path d="M1,13l6,-5 6,5M9,10l7,-7 7,7M19,14l6,-5 6,5" fill="none" stroke="#a1452f" stroke-width="2.2" stroke-linejoin="round"/><rect x="14" y="15" width="4" height="7" fill="#6b5236"/></symbol>
+  <symbol id="city-cap" viewBox="0 0 40 32"><path d="M2,30V18l6,-5 6,5v12Z" fill="#e9e0c9" stroke="#4a3a22"/><path d="M26,30V18l6,-5 6,5v12Z" fill="#e9e0c9" stroke="#4a3a22"/><rect x="11" y="14" width="18" height="16" fill="#f4ecd6" stroke="#4a3a22"/><path d="M11,14Q20,2 29,14Z" fill="#c9a45a" stroke="#4a3a22"/><path d="M20,5V-2" stroke="#3a2a1a"/><path d="M20,-2h7l-2,2 2,2h-7z" fill="#b0302a"/><rect x="17.5" y="21" width="5" height="9" fill="#6b5236"/><path d="M1,18l7,-6 7,6M25,18l7,-6 7,6" fill="none" stroke="#a1452f" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="g-arrow" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="currentColor" stroke="#1a1a1a" stroke-width="1.5"/><circle cx="10" cy="10" r="3" fill="#1a1a1a"/></symbol>
   <symbol id="i-arg" viewBox="0 0 20 20"><ellipse cx="10" cy="14" rx="7" ry="3" fill="#a8843c"/><ellipse cx="10" cy="11" rx="7" ry="3" fill="#c9a45a"/><ellipse cx="10" cy="8" rx="7" ry="3" fill="#e6c77d" stroke="#a8843c"/></symbol>
   <symbol id="i-nou" viewBox="0 0 20 20"><path d="M10 19V6" stroke="#c9b25a" stroke-width="1.6"/><path d="M10 6c-3-1-3-4 0-5 3 1 3 4 0 5zM10 10c-4 0-5-3-4-4 3 0 4 2 4 4zm0 0c4 0 5-3 4-4-3 0-4 2-4 4zm0 4c-4 0-5-3-4-4 3 0 4 2 4 4zm0 0c4 0 5-3 4-4-3 0-4 2-4 4z" fill="#d9c06a"/></symbol>
   <symbol id="i-mat" viewBox="0 0 20 20"><path d="M2 6h16v3H2zM8 9h4v6H8zM2 15h16v3H2z" fill="#9fb0b8" stroke="#56656c"/></symbol>
@@ -205,12 +212,86 @@ h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;line-height:1.05}
  </defs>
 </svg>
 
+<style>
+/* habillage façon état-major : HUD, carte illustrée, fiches d'unités */
+.flg{display:inline-block;vertical-align:middle;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+#top{background:linear-gradient(#1f2d33,#121a1e);border-bottom:2px solid #000;padding:calc(var(--st) + 4px) 6px 6px}
+.t1{gap:8px}#hName{font:700 17px 'Barlow Condensed';text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t1 .day{display:flex;align-items:center;gap:5px;margin-left:auto;color:var(--ink);font:600 14px 'Barlow Condensed';background:#0e1417;border:1px solid #3a4a52;border-radius:6px;padding:3px 8px}
+.t1 .day .nx{color:var(--mute);font-weight:500}.t1 .day .nx b{color:var(--ink)}
+@media(max-width:430px){.t1 .day .nx{display:none}}
+.rbar{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+.rb{flex-direction:column;gap:1px;background:none;border:0;padding:0;text-align:center}
+.rc{position:relative;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#3b4d55,#141d21);border:2px solid #6d7f86;box-shadow:inset 0 2px 3px rgba(255,255,255,.12),0 2px 3px rgba(0,0,0,.5)}
+.rc.pts{font:700 15px 'Barlow Condensed';color:var(--brass);border-color:var(--brass)}
+.rc .warn{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:#c62f26;color:#fff;font:700 11px/16px Barlow;font-style:normal}
+.rb b{font:700 15px 'Barlow Condensed';line-height:1}.rb b.neg{color:#ff7a66}
+.rb small{font:500 11px Barlow;color:var(--green);line-height:1}.rb small.neg{color:#ff7a66}
+#mapbox{background:#4b8fa4}
+#coast{fill:none;stroke:#e6f3ef;stroke-opacity:.6;stroke-width:6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#land{stroke:#6c7a5a;stroke-width:.8;vector-effect:non-scaling-stroke}
+.pv{fill-opacity:.42;stroke:rgba(80,68,44,.25);stroke-width:.6}.pv.me{fill-opacity:.34}.pv.fog{fill-opacity:.2;filter:none}
+#gr path,#gbd path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;pointer-events:none}
+.road{stroke:#9b8458;stroke-width:1.4;stroke-dasharray:5 3;opacity:.7}
+.lane{stroke:#eaf6f8;stroke-width:1.2;stroke-dasharray:2 5;opacity:.75}
+.railb{stroke:#3a3022;stroke-width:3.2}.rail{stroke:#d6c294;stroke-width:1.4;stroke-dasharray:2 2.4}
+.bdh{stroke:rgba(255,255,240,.6);stroke-width:4.5}.bd{stroke:#4f402a;stroke-width:1.8;stroke-dasharray:6 3}
+.bfh{stroke:rgba(210,40,30,.32);stroke-width:9}.bf{stroke:#b8231b;stroke-width:2.4}
+#gc use{pointer-events:none}
+.lbl{fill:#2a2418;stroke:rgba(250,244,226,.85)}
+.mvl{stroke:#fffdf2;stroke-width:2.6;stroke-dasharray:8 5}.mvl.h{stroke:#ff4a3a}.mva{color:#fffdf2}.mva.h{color:#ff4a3a}
+.am{cursor:pointer}
+.bdg path{fill:#f4efe2;stroke:#3a2a1a;stroke-width:1.4}.bdg{color:#3a2a1a}
+.bdg text{font:700 13px 'Barlow Condensed';fill:#2a1f14;pointer-events:none}
+.bdg.foe path{fill:#c62f26;stroke:#4a0d0a}.bdg.foe{color:#fff}.bdg.foe text{fill:#fff}
+.bdg.ally path{fill:#9cc0ea;stroke:#1c3a5c}.bdg.neu path{fill:#c9c4b6;stroke:#4a4638}
+.hpb{fill:#5fcf4a}
+.selring{fill:rgba(255,226,120,.35);stroke:#ffe27a;stroke-width:1.6}
+#sheet{background:#1b2529;border-top:0;max-height:56vh}
+.abar{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:6px;background:#10171a}
+.abar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;padding:4px 2px;font:700 12px/1.1 'Barlow Condensed';text-transform:uppercase;background:linear-gradient(#3e4f57,#26333a);border:1px solid #55686f;border-radius:4px;text-align:center}
+.abar button.red{background:linear-gradient(#d34a3e,#962820);border-color:#e46a5f}
+.abar button.on{box-shadow:inset 0 0 0 2px var(--brass)}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:0 6px 6px;background:#10171a}
+.modeb{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--brass);color:#1b1408;padding:4px 10px;font:700 15px 'Barlow Condensed'}
+.modeb button{min-height:34px;background:#1b1408;color:var(--brass);border:0}
+.atitle{display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(#2a3a41,#1d292f);border-top:1px solid #3e4f57;border-bottom:1px solid #0b1012}
+.atitle h3{font-size:19px;text-transform:uppercase;letter-spacing:.02em}.atitle small{color:var(--mute);text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+.atitle .grow{flex:1}.atitle .x{width:44px;padding:0;border-radius:50%;background:radial-gradient(#d34a3e,#962820);border:2px solid #e8d9c8;font-size:18px}
+.bigflag .flg{border-radius:3px;box-shadow:0 0 0 2px #0b1012,0 0 0 3px #55686f}
+.capb{font:600 11px Barlow;background:var(--brass);color:#1b1408;border-radius:8px;padding:1px 6px;vertical-align:middle;text-transform:none}
+.astat{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;padding:6px 10px;background:#141c20;font:500 15px 'Barlow Condensed';letter-spacing:.02em}
+.astat b{letter-spacing:.05em}
+.abody{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,170px);gap:8px;padding:8px 10px}
+@media(max-width:400px){.abody{grid-template-columns:minmax(0,1fr)}}
+.cards{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.uc{position:relative;flex:none;width:68px;background:radial-gradient(circle at 50% 38%,#4a5f68,#1a2429 70%);border:1px solid #55686f;border-radius:8px;padding-bottom:3px}
+.uc svg{width:64px;height:58px;display:block;margin:0 auto}
+.segs{display:flex;gap:1px;margin:0 5px}.segs i{flex:1;height:5px;background:#f0ebdc;border-radius:1px}.segs i.d{background:#c62f26}
+.ucn{position:absolute;right:5px;top:3px;font:700 14px 'Barlow Condensed';text-shadow:0 1px 2px #000}
+.ucl{display:block;font:11px Barlow;text-align:center;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 3px 0}
+.hpv{display:flex;align-items:center;gap:6px;font:700 16px 'Barlow Condensed';margin-bottom:4px}
+.hpbar{height:12px}.hpbar i{background:linear-gradient(#7cc4e8,#3a7aa0)}
+.hero{display:flex;align-items:center;gap:6px;margin-top:8px;font:600 13px 'Barlow Condensed';line-height:1.15}.hero small{color:var(--mute);font-weight:400}
+.afoot{display:flex;flex-wrap:wrap;justify-content:space-around;gap:6px;padding:8px;background:#10171a;font:600 13px 'Barlow Condensed';letter-spacing:.03em}
+.afoot b{color:#fff;font-size:15px}
+.pbody{padding:8px 10px}
+.mor{display:grid;grid-template-columns:70px minmax(0,1fr) 64px;align-items:center;gap:8px;margin-bottom:6px;font-size:14px}.mor b{text-align:right}
+.bar.g i{background:#8fb4e0}
+.bgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bi{position:relative;width:42px;height:42px;border-radius:8px;background:#26333a;border:1px solid #55686f;display:grid;place-items:center}.bi.off{opacity:.28}
+.bi em{position:absolute;right:3px;bottom:1px;font:700 11px Barlow;font-style:normal;color:var(--brass)}
+.q{display:block}.q .bar{margin-top:4px}
+.mutep{color:var(--mute);margin:4px 0}
+.crow .flg,.row .flg{margin-right:2px}
+</style>
+<script src="art.js"></script>
 <script>
 {
 /* ================= DONNÉES ================= */
 const RES={arg:'Argent',nou:'Nourriture',mat:'Matériaux',ene:'Énergie'};
 const RK=['arg','nou','mat','ene'];
-const ic=k=>`<svg class="ic"><use href="#i-${k}"/></svg>`;
+const ic=k=>ART.resIcon(k,18);
 const B={
  cas:{n:'Caserne',c:{arg:90,mat:60},t:20,max:3,e:'Production d’unités plus rapide (−15 %/niv.), débloque l’artillerie'},
  fort:{n:'Forteresse',c:{arg:120,mat:90},t:30,max:3,e:'+20 % de défense par niveau et garnison renforcée'},
@@ -276,7 +357,7 @@ async function load(){
 function nationsOf(k){const c={};D.maps[k].p.forEach(p=>c[p.o]=(c[p.o]||0)+1);return Object.entries(c).sort((a,b)=>b[1]-a[1])}
 function clist(){
  const l=nationsOf(home.map);
- $('#clist').innerHTML=l.map(([c,n])=>`<button class="crow${home.pick===c?' on':''}" data-c="${c}"><span class="flag" style="background:${D.countries[c][1]}"></span>${esc(D.countries[c][0])}<small>${n} province${n>1?'s':''}${n>=10?' · grande puissance':''}</small></button>`).join('');
+ $('#clist').innerHTML=l.map(([c,n])=>`<button class="crow${home.pick===c?' on':''}" data-c="${c}">${fl(c)}${esc(D.countries[c][0])}<small>${n} province${n>1?'s':''}${n>=10?' · grande puissance':''}</small></button>`).join('');
  $('#clist').onclick=e=>{const b=e.target.closest('.crow');if(!b)return;home.pick=b.dataset.c;clist()};
  $('#bStart').disabled=!home.pick;
 }
@@ -647,6 +728,7 @@ function split(a){
 }
 const CMD={
  move(id,to){const a=S.A.find(x=>x.id===id);if(!a||a.o!==S.me)return false;return order(a,to)},
+ addTarget(id,to){const a=S.A.find(x=>x.id===id);if(!a||a.o!==S.me)return false;if(!a.route||!a.route.length)return order(a,to);const from=a.route[a.route.length-1];if(from===to)return true;const r=path(a,from,to);if(!r)return false;a.route=a.route.concat(r.p);return true},
  stop(id){const a=S.A.find(x=>x.id===id);if(!a)return;if(a.mv){a.at=a.mv.prog>.5?a.mv.to:a.mv.from;a.mv=null}a.route=null},
  build(i,k){return build(S.me,i,k)},produce(i,k){return produce(S.me,i,k)},
  cancelB(i){const p=S.P[i];if(p.q){const c=scale(B[p.q.k].c,p.q.k,p.b[p.q.k]+1);for(const x in c)S.n[S.me].res[x]+=c[x]*.5;p.q=null}},
@@ -690,30 +772,73 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTim
 
 /* ================= CARTE ================= */
 let view={x:0,y:0,k:1},boxW=0,boxH=0;
+const NS='http://www.w3.org/2000/svg';
+function fl(c,w=26,h=18){return ART.flag(c,w,h)}
+function buildDefs(){
+ const d=$('#sprdefs');let h='';
+ for(const k of RK)h+=`<symbol id="r-${k}" viewBox="0 0 24 24">${ART.RESI[k]}</symbol>`;
+ for(const k in ART.GLY)h+=`<symbol id="g-${k}" viewBox="0 0 20 20"><g fill="currentColor">${ART.GLY[k]}</g></symbol>`;
+ d.innerHTML=h;spriteDefs.clear();
+ // texture du terrain, dessinée une fois
+ try{
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  x.fillStyle='#d8d5a8';x.fillRect(0,0,256,256);
+  for(let i=0;i<5200;i++){const v=Math.random();x.fillStyle=v<.5?`rgba(120,110,60,${Math.random()*.08})`:`rgba(255,255,230,${Math.random()*.12})`;const r=Math.random()*2.2+.4;x.fillRect(Math.random()*256,Math.random()*256,r,r)}
+  x.strokeStyle='rgba(110,96,60,.10)';x.lineWidth=1;
+  for(let i=0;i<26;i++){const cx=Math.random()*256,cy=Math.random()*256,w=10+Math.random()*16;x.beginPath();x.moveTo(cx-w,cy);x.quadraticCurveTo(cx,cy-w*.6,cx+w,cy);x.stroke()}
+  $('#terrainImg').setAttribute('href',c.toDataURL('image/png'));
+ }catch(e){}
+}
+const spriteDefs=new Set();
+function sp(kind,c){
+ const id=`sp-${kind}-${c}`;
+ if(!spriteDefs.has(id)){spriteDefs.add(id);const s=ART.sprite(kind,c,D.countries[c][1]);const sym=document.createElementNS(NS,'symbol');sym.id=id;sym.setAttribute('viewBox','-30 -52 60 56');sym.setAttribute('overflow','visible');sym.innerHTML=`<g style="${s.style}">${s.body}</g>`;$('#sprdefs').appendChild(sym)}
+ return id;
+}
+function mainKind(a){let best=null,n=-1;for(const k of UO)if((a.u[k]||0)>n||(a.u[k]&&a.u[k]===n&&U[k].a>U[best].a)){if(a.u[k]){best=k;n=a.u[k]}}return best||'inf'}
+const KN={inf:"Brigade d'infanterie",cav:'Régiment de cavalerie',art:"Groupe d'artillerie",tank:'Bataillon de chars',heavy:'Bataillon de chars lourds',chas:'Escadrille de chasse',bomb:'Escadrille de bombardement',sub:'Flottille sous-marine',crois:'Escadre de croiseurs',cuir:'Escadre de cuirassés'};
+function aname(a){return `${ord(a.no)} ${KN[mainKind(a)]}`}
 function startGame(){
  M=D.maps[S.map];
  $('#home').classList.add('hide');$('#game').classList.remove('hide');
- $('#hFlag').style.background=D.countries[S.me][1];$('#hName').textContent=D.countries[S.me][0];
+ $('#hFlag').innerHTML=fl(S.me,30,20);$('#hName').textContent=D.countries[S.me][0];
+ buildDefs();
  $('#seab').setAttribute('width',M.W);$('#seab').setAttribute('height',M.H);
+ $('#land').setAttribute('d',M.land);$('#coast').setAttribute('d',M.land);
  $('#gp').innerHTML=M.p.map((p,i)=>`<path class="pv" data-p="${i}" d="${p.d}"/>`).join('');
- $('#gc').innerHTML=M.p.map((p,i)=>(p.c?`<use href="#i-star" x="${p.x-7}" y="${p.y-7}" width="14" height="14"/>`:`<circle class="city" cx="${p.x}" cy="${p.y}" r="2.6"/>`)+`<use class="rsym" data-r="${i}" href="#i-${S.P[i].r}" x="${p.x+5}" y="${p.y+3}" width="11" height="11"/>`+`<text class="lbl" x="${p.x}" y="${p.y-8}" text-anchor="middle">${esc(p.n)}</text>`).join('');
+ $('#gc').innerHTML=M.p.map((p,i)=>(p.c?`<use href="#city-cap" x="${p.x-11}" y="${p.y-15}" width="22" height="18"/>`:`<use href="#city" x="${p.x-8}" y="${p.y-10}" width="16" height="12"/>`)+`<use class="rsym" href="#r-${S.P[i].r}" x="${p.x+8}" y="${p.y-4}" width="13" height="13"/>`+`<text class="lbl" x="${p.x}" y="${p.y+12}" text-anchor="middle">${esc(p.n)}</text>`).join('');
  M.p.forEach((p,i)=>paint(i));
- armyEls.clear();$('#ga').innerHTML='';
- rbar();
- requestAnimationFrame(()=>{fit();centerOn(capital(S.me),S.map==='monde'?3:1.8)});
+ bSig='';armyEls.clear();$('#ga').innerHTML='';
+ rbar();drawBorders();
+ requestAnimationFrame(()=>{fit();centerOn(capital(S.me),S.map==='monde'?3.2:2)});
  last=performance.now();if(!loopOn){loopOn=true;requestAnimationFrame(loop)}
  setSpeed(S.paused?0:1);
 }
 function capital(c){let i=S.P.findIndex((p,j)=>p.o===c&&p.core===c&&PV(j).c);if(i<0)i=S.P.findIndex(p=>p.o===c);return Math.max(0,i)}
-function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const m=x=>Math.round(x+(f>0?(255-x)*f:x*f));return `rgb(${m(r)},${m(g)},${m(b)})`}
-function paint(i){const el=document.querySelector(`#gp [data-p="${i}"]`);if(!el)return;const c=D.countries[S.P[i].o][1];el.setAttribute('fill',shade(c,S.P[i].o===S.me?.08:.18))}
+function paint(i){const el=document.querySelector(`#gp [data-p="${i}"]`);if(!el)return;el.setAttribute('fill',D.countries[S.P[i].o][1]);el.classList.toggle('me',S.P[i].o===S.me)}
+let bSig='';
+function drawBorders(){
+ const sig=S.P.map(p=>p.o+p.b.rail).join('')+Object.values(S.rel).join('');
+ if(sig===bSig)return;bSig=sig;
+ let s='',f='';
+ for(const [i,j,d] of M.e){const a=S.P[i].o,b=S.P[j].o;if(a===b)continue;
+  const front=(a===S.me&&war(S.me,b))||(b===S.me&&war(S.me,a))||(friend(S.me,a)&&war(S.me,b))||(friend(S.me,b)&&war(S.me,a));
+  if(front)f+=`<path class="bfh" d="${d}"/><path class="bf" d="${d}"/>`;else s+=`<path class="bdh" d="${d}"/><path class="bd" d="${d}"/>`}
+ $('#gbd').innerHTML=s+f;
+ let r='';
+ M.p.forEach((p,i)=>{for(const [j,t] of p.nb){if(j<i)continue;const q=PV(j);
+  if(t===1)r+=`<path class="lane" d="M${p.x},${p.y}L${q.x},${q.y}"/>`;
+  else{const rail=S.P[i].b.rail&&S.P[j].b.rail;r+=rail?`<path class="railb" d="M${p.x},${p.y}L${q.x},${q.y}"/><path class="rail" d="M${p.x},${p.y}L${q.x},${q.y}"/>`:`<path class="road" d="M${p.x},${p.y}L${q.x},${q.y}"/>`}}});
+ $('#gr').innerHTML=r;
+}
 function fit(){const r=$('#mapbox').getBoundingClientRect();boxW=r.width;boxH=r.height}
 function clampView(){const minK=Math.min(boxW/M.W,boxH/M.H)*.9;view.k=Math.max(minK,Math.min(view.k,8));
  const w=M.W*view.k,h=M.H*view.k;
  view.x=w<boxW?(boxW-w)/2:Math.min(boxW*.3,Math.max(boxW*.7-w,view.x));
  view.y=h<boxH?(boxH-h)/2:Math.min(boxH*.3,Math.max(boxH*.7-h,view.y));}
 function applyView(){clampView();$('#vp').setAttribute('transform',`translate(${view.x},${view.y}) scale(${view.k})`);
- const s=Math.max(boxW/M.W,boxH/M.H);$('#mapbox').classList.toggle('nolbl',!ui.lbl||view.k<s*(S.map==='monde'?2.2:1.3));$('#mapbox').classList.toggle('nores',!ui.resi||view.k<s*(S.map==='monde'?2.6:1.6));armyScale=1/view.k;$('#gc').style.setProperty('--fs',Math.min(30,13/view.k)+'px');}
+ const s=Math.max(boxW/M.W,boxH/M.H);$('#mapbox').classList.toggle('nolbl',!ui.lbl||view.k<s*(S.map==='monde'?2.2:1.3));$('#mapbox').classList.toggle('nores',!ui.resi||view.k<s*(S.map==='monde'?2.6:1.5));armyScale=1/view.k;$('#gc').style.setProperty('--fs',Math.min(30,12/view.k)+'px');
+ const cs=Math.min(2.2,Math.max(.6,1.1/view.k));$('#gc').setAttribute('data-k',cs);}
 function centerOn(i,k){const p=PV(i);if(k)view.k=Math.max(boxW/M.W,boxH/M.H)*k;view.x=boxW/2-p.x*view.k;view.y=boxH/2-p.y*view.k;applyView()}
 function zoomAt(f,cx,cy){const k0=view.k;view.k*=f;clampView();const r=view.k/k0;view.x=cx-(cx-view.x)*r;view.y=cy-(cy-view.y)*r;applyView()}
 // gestes
@@ -737,25 +862,26 @@ function setupInput(){
  $('#zIn').onclick=()=>zoomAt(1.4,boxW/2,boxH/2);$('#zOut').onclick=()=>zoomAt(1/1.4,boxW/2,boxH/2);$('#zMe').onclick=()=>centerOn(capital(S.me));
  window.addEventListener('resize',()=>{fit();applyView()});
 }
+const MODES={move:'Touchez la destination',add:'Touchez la prochaine étape',attack:'Touchez la cible ennemie'};
 function tap(t,e){
  const ae=t.closest&&t.closest('[data-a]');
- if(ae&&ui.mode!=='move'){const id=+ae.dataset.a;
-  // plusieurs armées : on fait défiler
-  select({t:'a',id});return}
+ if(ae&&!ui.mode){select({t:'a',id:+ae.dataset.a});return}
  let pe=t.closest&&t.closest('[data-p]');
  if(!pe&&ae){const a=S.A.find(x=>x.id===+ae.dataset.a);if(a)pe={dataset:{p:a.mv?a.mv.to:a.at}}}
  if(!pe){if(ui.mode)return;select(null);return}
  const i=+pe.dataset.p;
- if(ui.mode==='move'&&ui.sel&&ui.sel.t==='a'){
+ if(ui.mode&&ui.sel&&ui.sel.t==='a'){
   const a=S.A.find(x=>x.id===ui.sel.id);
   if(a){const o=S.P[i].o;
    if(!friend(S.me,o)&&!war(S.me,o)){toast(`Vous êtes en paix avec ${D.countries[o][0]} : déclarez la guerre pour entrer.`);return}
-   if(CMD.move(a.id,i)){toast(war(S.me,o)?`Attaque lancée sur ${PV(i).n}`:`En route vers ${PV(i).n}`);flashTarget(i)}else toast('Aucun itinéraire possible pour cette armée.')}
+   if(ui.mode==='attack'&&!war(S.me,o)&&!S.A.some(b=>b.at===i&&war(S.me,b.o))){toast('Choisissez une province ou une armée ennemie.');return}
+   const ok=ui.mode==='add'?CMD.addTarget(a.id,i):CMD.move(a.id,i);
+   if(ok){toast(war(S.me,o)?`Attaque lancée sur ${PV(i).n}`:ui.mode==='add'?`Étape ajoutée : ${PV(i).n}`:`En route vers ${PV(i).n}`);flashTarget(i)}else toast('Aucun itinéraire possible pour cette armée.')}
   ui.mode=null;renderSheet();return}
  select({t:'p',id:i});
 }
 function flashTarget(i){const el=$('#tgtp');el.setAttribute('d',PV(i).d);setTimeout(()=>el.setAttribute('d',''),900)}
-function select(s){ui.sel=s;ui.mode=null;
+function select(s){ui.sel=s;ui.mode=null;ui.more=false;
  $('#selp').setAttribute('d',s&&s.t==='p'?PV(s.id).d:'');renderSheet()}
 
 /* ================= DESSIN DES ARMÉES ================= */
@@ -768,23 +894,27 @@ function visible(){
  return v;
 }
 function apos(a){if(!a.mv)return[PV(a.at).x,PV(a.at).y];const p=PV(a.mv.from),q=PV(a.mv.to),t=a.mv.prog;return[p.x+(q.x-p.x)*t,p.y+(q.y-p.y)*t]}
+function relOf(o){return o===S.me?'me':rel(S.me,o)==='alliance'?'ally':war(S.me,o)?'foe':'neu'}
 function drawArmies(){
  const vis=visible();const seen=new Set();const stack={};
  for(const a of S.A){
-  const show=a.o===S.me||friend(S.me,a.o)&&vis.has(a.at)||vis.has(a.at)||(a.mv&&vis.has(a.mv.to));
+  const show=a.o===S.me||vis.has(a.at)||(a.mv&&vis.has(a.mv.to));
   if(!show)continue;seen.add(a.id);
-  let el=armyEls.get(a.id);const n=ucount(a),d=dom(a);
-  const sig=a.o+n+d+(a.hero?'h':'')+(ui.sel&&ui.sel.t==='a'&&ui.sel.id===a.id?'s':'');
-  if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','g');el.setAttribute('class','am');el.dataset.a=a.id;$('#ga').appendChild(el);armyEls.set(a.id,el)}
-  if(el._sig!==sig){el._sig=sig;el.classList.toggle('sel',sig.endsWith('s'));
-   const col=D.countries[a.o][1];
-   el.innerHTML=`<rect class="sh" x="-17" y="-11" width="34" height="20" rx="4" fill="${col}"/><rect x="-17" y="6" width="34" height="3" rx="1" fill="#9be07a"/><use href="#i-${d==='sea'?'ship':d==='air'?'plane':'sold'}" x="-15" y="-9" width="14" height="14"/><text x="8" y="3" text-anchor="middle">${n}</text>${a.hero?'<use href="#i-star" x="9" y="-19" width="12" height="12"/>':''}${a.o!==S.me?`<rect x="-17" y="-11" width="34" height="20" rx="4" fill="none" stroke="${war(S.me,a.o)?'#ff5a44':'#ddd'}" stroke-width="1.5"/>`:''}`;}
+  let el=armyEls.get(a.id);const n=ucount(a),d=dom(a),mk=mainKind(a),rl=relOf(a.o);
+  const selected=ui.sel&&ui.sel.t==='a'&&ui.sel.id===a.id;
+  const sig=a.o+n+mk+rl+(a.hero?'h':'')+(selected?'s':'');
+  if(!el){el=document.createElementNS(NS,'g');el.setAttribute('class','am');el.dataset.a=a.id;$('#ga').appendChild(el);armyEls.set(a.id,el)}
+  if(el._sig!==sig){el._sig=sig;
+   const h=a.o===S.me?heroOf(a):null;
+   el.innerHTML=`${selected?'<ellipse class="selring" cx="0" cy="0" rx="19" ry="6"/>':''}<use href="#${sp(mk,a.o)}" x="-30" y="-52" width="60" height="56"/>
+    <g class="bdg ${rl}" transform="translate(0,-62)"><path d="M-17,-13H17V3L0,10L-17,3Z"/><use href="#g-${d}" x="-14" y="-10" width="11" height="11"/><text x="5" y="0" text-anchor="middle">${n}</text><rect class="hpb" x="-13" y="4" width="26" height="2.6" rx="1"/></g>
+    ${rl!=='me'?`<g transform="translate(-9,-90)">${fl(a.o,18,12)}</g>`:''}
+    ${h?`<g transform="translate(-41,-79)">${ART.portrait(h.n,S.me).replace('class="portrait"','width="20" height="24"')}</g>`:''}`;}
   const key=a.mv?'m'+a.id:a.at;const k=stack[key]=(stack[key]||0)+1;
   const [x,y]=apos(a);
-  const s=Math.min(3,Math.max(.4,armyScale));
-  el.setAttribute('transform',`translate(${x+(k-1)*14*s},${y+12*s+(k-1)*6*s}) scale(${s})`);
-  // barre de vie
-  const hp=maxhp(a);const bar=el.children[1];if(bar)bar.setAttribute('width',34*(1-a.dmg/Math.max(1,hp)));
+  const s=Math.min(2.4,Math.max(.32,armyScale*.9));
+  el.setAttribute('transform',`translate(${x+(k-1)*30*s},${y+14*s+(k-1)*4*s}) scale(${s})`);
+  const hp=maxhp(a);const bar=el.querySelector('.hpb');if(bar)bar.setAttribute('width',26*(1-a.dmg/Math.max(1,hp)));
  }
  for(const [id,el] of armyEls)if(!seen.has(id)){el.remove();armyEls.delete(id)}
 }
@@ -792,48 +922,66 @@ function drawLines(){
  let s='';
  for(const a of S.A){if(a.o!==S.me||!a.route||!a.route.length)continue;
   const [x,y]=apos(a);let d=`M${x},${y}`;for(const j of a.route)d+=`L${PV(j).x},${PV(j).y}`;
-  const end=a.route[a.route.length-1];const hostile=war(S.me,S.P[end].o);
-  s+=`<path class="mvl" d="${d}" stroke="${hostile?'#ff5a44':'#f4ecd4'}"/>`;}
+  const end=a.route[a.route.length-1];const hostile=war(S.me,S.P[end].o);const q=PV(end);
+  s+=`<path class="mvl ${hostile?'h':''}" d="${d}"/><use href="#g-arrow" class="mva ${hostile?'h':''}" x="${q.x-6}" y="${q.y-6}" width="12" height="12"/>`;}
  $('#gm').innerHTML=s;
- let b='';for(const i in (S.fight||{})){const p=PV(+i);b+=`<use class="boom" href="#i-boom" x="${p.x-9}" y="${p.y-26}" width="18" height="18"/>`}
+ let b='';for(const i in (S.fight||{})){const p=PV(+i);b+=`<use class="boom" href="#i-boom" x="${p.x-10}" y="${p.y-34}" width="20" height="20"/>`}
  $('#gb').innerHTML=b;
  const vis=visible();document.querySelectorAll('#gp .pv').forEach((el,i)=>el.classList.toggle('fog',ui.fog&&!vis.has(i)));
+ drawBorders();
 }
 
 /* ================= HUD ================= */
+function realLeft(h){const m=S.mult||1;return S.paused||!m?null:h*S.spd/24/m}
+function mmss(sec){if(sec==null)return 'en pause';sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
 function rbar(){
  const R=S.n[S.me].res,inc=income(S.me);
- $('#rbar').innerHTML=RK.map(k=>`<div class="rb" title="${RES[k]}">${ic(k)}${fmt(R[k])}<i class="${inc[k]<0?'neg':''}">${inc[k]>=0?'+':''}${fmt(inc[k])}</i></div>`).join('');
- const day=Math.floor(S.h/24)+1,hh=S.h%24;$('#hDay').textContent=`Jour ${day} · ${String(hh).padStart(2,'0')}h`;
+ $('#rbar').innerHTML=RK.map(k=>`<div class="rb" title="${RES[k]}"><span class="rc">${ART.resIcon(k,26)}${inc[k]<0?'<i class="warn">!</i>':''}</span><b class="${inc[k]<0?'neg':''}">${fmt(R[k])}</b><small class="${inc[k]<0?'neg':''}">${inc[k]>=0?'+':''}${fmt(inc[k])}/j</small></div>`).join('')+`<div class="rb"><span class="rc pts">${points(S.me)}</span><b>points</b><small>${S.P.filter(p=>p.o===S.me).length} prov.</small></div>`;
+ const day=Math.floor(S.h/24)+1;$('#hD').textContent=day;$('#hN').textContent=mmss(realLeft(24-S.h%24-S.acc));
  const b=$('#bdg');b.textContent=S.inbox.length;b.classList.toggle('hide',!S.inbox.length);
 }
 function setSpeed(s){S.mult=s;S.paused=s===0;document.querySelectorAll('#spd button').forEach(b=>b.classList.toggle('on',+b.dataset.s===s))}
 $('#spd').onclick=e=>{const b=e.target.closest('button');if(b)setSpeed(+b.dataset.s)};
 
 /* ================= FICHE DE SÉLECTION ================= */
-function bldChips(p){return Object.keys(B).filter(k=>p.b[k]).map(k=>`<span class="chip">${B[k].n}${B[k].max>1?' '+p.b[k]:''}</span>`).join('')||'<span class="chip">Aucun bâtiment</span>'}
-function unitsLine(a){return UO.filter(k=>a.u[k]).map(k=>`<span class="chip">${a.u[k]} × ${U[k].n}</span>`).join('')}
+function unitCards(a){return UO.filter(k=>a.u[k]).map(k=>{const hpTot=a.u[k]*U[k].hp;const first=lossOrder(a)[0]===k;const lost=first?Math.min(a.dmg,U[k].hp):0;const f=1-lost/Math.max(1,hpTot);const seg=Math.min(a.u[k],8);
+ return `<div class="uc" title="${U[k].n}"><svg viewBox="-30 -52 60 56"><use href="#${sp(k,a.o)}" x="-30" y="-52" width="60" height="56"/></svg><div class="segs">${Array.from({length:seg},(_,i)=>`<i class="${(i+1)/seg>f+.001?'d':''}"></i>`).join('')}</div><span class="ucn">${ART.GLY?'':''}${a.u[k]}</span><span class="ucl">${U[k].n}</span></div>`}).join('')}
+function etaH(a){if(!a.mv)return 0;let t=a.mv.dur-a.mv.el,prev=a.mv.to;for(const j of (a.route||[]).slice(1)){t+=hopH(a,prev,j,linkType(prev,j));prev=j}return t}
 function renderSheet(){
  const sh=$('#sheet');const s=ui.sel;
  if(!s){sh.classList.add('hide');requestAnimationFrame(()=>{fit();applyView()});return}
  if(s.t==='p'){
   const i=s.id,p=S.P[i],m=PV(i),own=p.o===S.me,vis=visible().has(i);
-  const r=rel(S.me,p.o);
-  sh.innerHTML=`<div class="shh"><span class="flag" style="background:${D.countries[p.o][1]}"></span><div><h3>${esc(m.n)}${m.c?' ★':''}</h3><small>${esc(D.countries[p.o][0])}${own?'':' · '+(r==='alliance'?'allié':r)}</small></div><button class="x" data-x aria-label="Fermer">✕</button></div>
-  <div class="shb"><div class="kv"><span>${ic(p.r)} <b>${RES[p.r]}</b></span><span>Moral <b>${Math.round(p.mor)} %</b></span><span>Garnison <b>${Math.max(0,Math.round(p.gar))}/${garMax(i)}</b></span>${m.k?'<span>Côtière</span>':''}</div>
-  <div class="bar" style="margin-top:6px"><i style="width:${p.mor}%"></i></div>
-  <div class="chips">${own||vis?bldChips(p):'<span class="chip">Bâtiments inconnus</span>'}</div>
-  ${own&&p.q?`<div class="q">Construction : ${B[p.q.k].n} · fin dans ${p.q.end-S.h} h</div>`:''}${own&&p.qu?`<div class="q">Production : ${U[p.qu.k].n} · fin dans ${p.qu.end-S.h} h</div>`:''}
-  <div class="acts">${own?`<button class="pri" data-do="build">Construire</button><button class="pri" data-do="prod">Produire</button>`:`<button data-do="spy">Espionner</button>`}${armiesAt(i).filter(a=>a.o===S.me).length?'<button data-do="selA">Armée ici</button>':''}</div></div>`;
+  const r=rel(S.me,p.o);const f=prodF(i);
+  const here=armiesAt(i).filter(a=>a.o===S.me);
+  sh.innerHTML=`${own?`<div class="abar"><button data-do="build">${ART.bldIcon('cas',26)}Construire</button><button data-do="prod">${'<svg width="26" height="26" viewBox="-30 -52 60 56"><use href="#'+sp('inf',S.me)+'" x="-30" y="-52" width="60" height="56"/></svg>'}Produire</button>${here.length?`<button data-do="selA"><svg width="26" height="26" viewBox="0 0 20 20" style="color:#e9e4d6"><use href="#g-land"/></svg>Armée ici</button>`:''}<button data-do="center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e9e4d6" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12,1v5M12,18v5M1,12h5M18,12h5"/></svg>Centrer</button></div>`:`<div class="abar"><button data-do="spy"><svg width="26" height="26" viewBox="0 0 24 24" fill="#e9e4d6"><path d="M3,10h18l-2,-6H5zM2,11h20v2H2z"/><circle cx="7.5" cy="17" r="3" fill="none" stroke="#e9e4d6" stroke-width="1.6"/><circle cx="16.5" cy="17" r="3" fill="none" stroke="#e9e4d6" stroke-width="1.6"/></svg>Espionner</button><button data-do="center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e9e4d6" stroke-width="2"><circle cx="12" cy="12" r="7"/><path d="M12,1v5M12,18v5M1,12h5M18,12h5"/></svg>Centrer</button></div>`}
+  <div class="atitle"><span class="bigflag">${fl(p.o,46,31)}</span><div class="grow"><h3>${esc(m.n)}${m.c?' <span class="capb">Capitale</span>':''}</h3><small>${esc(D.countries[p.o][0])}${own?'':' · '+(r==='alliance'?'allié':r==='guerre'?'en guerre':'en paix')}</small></div><button class="x" data-x aria-label="Fermer">✕</button></div>
+  <div class="astat"><span>${ART.resIcon(p.r,18)} ${RES[p.r]} <b>+${Math.round(42*f)}/j</b></span><span>${ART.resIcon('arg',18)} <b>+${Math.round(30*f)}/j</b></span></div>
+  <div class="pbody"><div class="mor"><span>Moral</span><div class="bar"><i style="width:${p.mor}%"></i></div><b>${Math.round(p.mor)} %</b></div>
+  <div class="mor"><span>Garnison</span><div class="bar g"><i style="width:${100*Math.max(0,p.gar)/garMax(i)}%"></i></div><b>${Math.max(0,Math.round(p.gar))}/${garMax(i)}</b></div>
+  <div class="bgrid">${own||vis?Object.keys(B).map(k=>`<div class="bi ${p.b[k]?'':'off'}" title="${B[k].n}">${ART.bldIcon(k,26)}${p.b[k]&&B[k].max>1?`<em>${p.b[k]}</em>`:''}</div>`).join(''):'<p class="mutep">Bâtiments inconnus</p>'}</div>
+  ${own&&p.q?`<div class="q">${ART.bldIcon(p.q.k,18)} ${B[p.q.k].n} niv. ${p.b[p.q.k]+1} · ${mmss(realLeft(p.q.end-S.h))}<div class="bar"><i style="width:${100*(S.h-p.q.start)/(p.q.end-p.q.start)}%"></i></div></div>`:''}
+  ${own&&p.qu?`<div class="q"><svg width="18" height="18" viewBox="-30 -52 60 56"><use href="#${sp(p.qu.k,S.me)}" x="-30" y="-52" width="60" height="56"/></svg> ${U[p.qu.k].n} · ${mmss(realLeft(p.qu.end-S.h))}<div class="bar"><i style="width:${100*(S.h-p.qu.start)/(p.qu.end-p.qu.start)}%"></i></div></div>`:''}</div>`;
  } else {
   const a=S.A.find(x=>x.id===s.id);if(!a){ui.sel=null;return renderSheet()}
-  const own=a.o===S.me;const h=heroOf(a);
-  const where=a.mv?`En route vers ${PV(a.route&&a.route.length?a.route[a.route.length-1]:a.mv.to).n}`:`À ${PV(a.at).n}`;
-  const eta=a.mv?Math.ceil(a.mv.dur-a.mv.el+(a.route||[]).slice(1).reduce((t,j,ix,arr)=>t+hopH(a,ix?arr[ix-1]:a.mv.to,j,0),0)):0;
-  sh.innerHTML=`<div class="shh"><span class="flag" style="background:${D.countries[a.o][1]}"></span><div><h3>${ord(a.no)} armée${dom(a)==='sea'?' (flotte)':dom(a)==='air'?' (escadrille)':''}</h3><small>${esc(D.countries[a.o][0])} · ${esc(where)}${a.mv?` · arrivée ~${eta} h`:''}</small></div><button class="x" data-x aria-label="Fermer">✕</button></div>
-  <div class="shb"><div class="kv"><span>Puissance <b>${power(a).toFixed(1)}</b></span><span>Vitesse <b>${Math.round(speed(a))} km/h</b></span><span>Santé <b>${Math.round(100*(1-a.dmg/Math.max(1,maxhp(a))))} %</b></span>${h?`<span>Général <b>${esc(h.n)}</b></span>`:''}</div>
-  <div class="chips">${own||visible().has(a.at)?unitsLine(a):'<span class="chip">Composition inconnue</span>'}</div>
-  ${own?`<div class="acts"><button class="${ui.mode==='move'?'red':'pri'}" data-do="move">${ui.mode==='move'?'Touchez la destination…':'Se déplacer / Attaquer'}</button>${a.route?'<button data-do="stop">Halte</button>':''}<button data-do="split">Diviser</button><button data-do="merge">Regrouper</button><button data-do="hero">Général</button></div>`:''}</div>`;
+  const own=a.o===S.me;const h=heroOf(a);const known=own||visible().has(a.at);
+  const tgt=a.route&&a.route.length?a.route[a.route.length-1]:null;
+  const hostileHere=war(a.o,S.P[a.at].o)&&!a.mv;
+  const status=a.mv?`<b>${war(a.o,S.P[tgt].o)?'ATTAQUE':'DÉPLACEMENT'}</b> vers ${esc(PV(tgt).n)} · ${mmss(realLeft(etaH(a)))}`:hostileHere?`<b>SIÈGE</b> de ${esc(PV(a.at).n)}`:S.fight&&S.fight[a.at]?`<b>COMBAT</b> à ${esc(PV(a.at).n)}`:`<b>EN POSITION</b> à ${esc(PV(a.at).n)}`;
+  const hp=maxhp(a),cur=hp-a.dmg;
+  const prot=friend(a.o,S.P[a.at].o)&&!a.mv?S.P[a.at].b.fort*20:0;
+  sh.innerHTML=`${own?`<div class="abar">
+    <button data-do="more" class="${ui.more?'on':''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#e9e4d6"><path d="M4,6h16v2H4zm0,5h16v2H4zm0,5h16v2H4z"/></svg>Plus</button>
+    <button data-do="add" class="${ui.mode==='add'?'on':''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#e9e4d6"><path d="M5,21V3h2v1h9l-2,3 2,3H7v11z"/><path d="M17,14h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg>Ajouter une cible</button>
+    <button data-do="attack" class="red ${ui.mode==='attack'?'on':''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M4,20l9,-9 1.5,1.5 -9,9zM14,10l6,-7 1,1 -7,6zM12,13l-3,-3 1,-1 3,3z"/><path d="M20,20l-9,-9 -1.5,1.5 9,9zM10,10L4,3 3,4l7,6z"/></svg>Attaquer</button>
+    <button data-do="move" class="${ui.mode==='move'?'on':''}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#e9e4d6"><path d="M4,18Q4,8 14,8V4l7,6-7,6v-4Q8,12 4,18z"/></svg>Se déplacer</button></div>
+    ${ui.more?`<div class="more"><button data-do="stop" ${a.route?'':'disabled'}>Halte</button><button data-do="split">Diviser</button><button data-do="merge">Regrouper</button><button data-do="hero">Général</button></div>`:''}`:''}
+  ${ui.mode?`<div class="modeb">${MODES[ui.mode]} <button data-do="cancel">Annuler</button></div>`:''}
+  <div class="atitle"><span class="bigflag">${fl(a.o,46,31)}</span><div class="grow"><h3>${esc(aname(a))}</h3><small>${esc(D.countries[a.o][0])}${h?' · '+esc(h.n):''}</small></div><button class="x" data-x aria-label="Fermer">✕</button></div>
+  <div class="astat">${status}</div>
+  <div class="abody">${known?`<div class="cards">${unitCards(a)}</div>`:'<p class="mutep">Composition inconnue</p>'}
+   <div class="hpbox"><div class="hpv"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12,21C5,15 2,12 2,8a5,5 0 0,1 10,-2 5,5 0 0,1 10,2c0,4 -3,7 -10,13z" fill="#e0b13a" stroke="#7a5a12"/></svg><span>${cur.toFixed(1)} / ${hp.toFixed(1)}</span></div><div class="bar hpbar"><i style="width:${100*cur/Math.max(1,hp)}%"></i></div>${h?`<div class="hero">${ART.portrait(h.n,S.me).replace('class="portrait"','width="34" height="40"')}<span>${esc(h.n)}<br><small>niv. ${h.lvl} · ${h.e}</small></span></div>`:''}</div></div>
+  <div class="afoot"><span>${'<svg width="16" height="16" viewBox="0 0 24 24" fill="#e9e4d6"><path d="M12,2l3,7 7,1-5,5 1,7-6,-3-6,3 1,-7-5,-5 7,-1z"/></svg>'} PUISSANCE : <b>${power(a).toFixed(1)}</b></span><span>» VITESSE : <b>${Math.round(speed(a))}</b></span><span>◌ PROTECTION : <b>${prot}%</b></span></div>`;
  }
  sh.classList.remove('hide');requestAnimationFrame(()=>{fit();applyView()});
 }
@@ -844,8 +992,11 @@ $('#sheet').onclick=e=>{
  if(d==='build')openModal('prov',{i:s.id,tab:'Bâtiments'});
  if(d==='prod')openModal('prov',{i:s.id,tab:'Terre'});
  if(d==='spy')openModal('spy',{i:s.id});
+ if(d==='center'){centerOn(s.t==='p'?s.id:(S.A.find(x=>x.id===s.id)||{}).at||0)}
  if(d==='selA'){const a=armiesAt(s.id).find(a=>a.o===S.me);if(a)select({t:'a',id:a.id})}
- if(d==='move'){ui.mode=ui.mode==='move'?null:'move';if(ui.mode)toast('Touchez une province de destination');renderSheet()}
+ if(d==='move'||d==='add'||d==='attack'){ui.mode=ui.mode===d?null:d;if(ui.mode)toast(MODES[ui.mode]);renderSheet()}
+ if(d==='cancel'){ui.mode=null;renderSheet()}
+ if(d==='more'){ui.more=!ui.more;renderSheet()}
  if(d==='stop'){CMD.stop(s.id);renderSheet()}
  if(d==='split'){const n=CMD.split(s.id);toast(n?'Armée divisée en deux':'Impossible de diviser');renderSheet()}
  if(d==='merge'){CMD.merge(s.id);renderSheet()}
@@ -886,13 +1037,13 @@ function renderModal(){
   tabs(['Pays','Coalitions','Messages'+(S.inbox.length?` (${S.inbox.length})`:'')],mctx.tab||'Pays');const tab=(mctx.tab||'Pays');
   if(tab==='Pays'){
    const cs=Object.keys(S.n).filter(c=>S.n[c].alive).sort((a,b)=>points(b)-points(a));
-   h+=cs.map(c=>{const r=rel(S.me,c);const me=c===S.me;return `<div class="row"><span class="flag" style="background:${D.countries[c][1]}"></span><div class="grow"><h3>${esc(D.countries[c][0])}${me?' (vous)':''}</h3><p>${points(c)} points · ${S.P.filter(p=>p.o===c).length} provinces · puissance ${Math.round(npower(c))}</p></div>${me?'':`<span class="rel ${r}">${r==='alliance'?'Alliance':r==='guerre'?'Guerre':'Paix'}</span>`}</div>${me?'':`<div class="acts" style="margin:-4px 0 12px">${r!=='guerre'?`<button class="red" data-w="${c}" ${r==='alliance'?'disabled':''}>Déclarer la guerre</button>`:`<button data-pz="${c}">Proposer la paix</button>`}${r==='paix'?`<button data-al="${c}">Proposer une alliance</button>`:''}${r==='alliance'?`<button data-br="${c}">Rompre l’alliance</button>`:''}</div>`}`}).join('');
+   h+=cs.map(c=>{const r=rel(S.me,c);const me=c===S.me;return `<div class="row">${fl(c)}<div class="grow"><h3>${esc(D.countries[c][0])}${me?' (vous)':''}</h3><p>${points(c)} points · ${S.P.filter(p=>p.o===c).length} provinces · puissance ${Math.round(npower(c))}</p></div>${me?'':`<span class="rel ${r}">${r==='alliance'?'Alliance':r==='guerre'?'Guerre':'Paix'}</span>`}</div>${me?'':`<div class="acts" style="margin:-4px 0 12px">${r!=='guerre'?`<button class="red" data-w="${c}" ${r==='alliance'?'disabled':''}>Déclarer la guerre</button>`:`<button data-pz="${c}">Proposer la paix</button>`}${r==='paix'?`<button data-al="${c}">Proposer une alliance</button>`:''}${r==='alliance'?`<button data-br="${c}">Rompre l’alliance</button>`:''}</div>`}`}).join('');
   } else if(tab==='Coalitions'){
    const groups=[];const seen=new Set();
    for(const c of Object.keys(S.n).filter(c=>S.n[c].alive)){if(seen.has(c))continue;const g=[c];seen.add(c);for(let x=0;x<g.length;x++)for(const d of Object.keys(S.n))if(!seen.has(d)&&S.n[d].alive&&rel(g[x],d)==='alliance'){seen.add(d);g.push(d)}if(g.length>1)groups.push(g)}
    h+=groups.length?groups.map((g,ix)=>`<div class="row"><div class="grow"><h3>Coalition ${ix+1}${g.includes(S.me)?' (la vôtre)':''}</h3><p>${g.map(c=>esc(D.countries[c][0])).join(', ')}</p></div><b>${g.reduce((s,c)=>s+points(c),0)} pts</b></div>`).join(''):'<p>Aucune coalition.</p>';
   } else {
-   h+=S.inbox.length?S.inbox.map((m,ix)=>`<div class="row"><span class="flag" style="background:${D.countries[m.from][1]}"></span><div class="grow"><h3>${esc(D.countries[m.from][0])}</h3><p>${m.k==='paix'?'Propose un traité de paix.':'Propose une alliance militaire.'}</p></div></div><div class="acts" style="margin:-4px 0 12px"><button class="pri" data-ok="${ix}">Accepter</button><button data-no="${ix}">Refuser</button></div>`).join(''):'<p style="color:var(--mute)">Aucun message diplomatique.</p>';
+   h+=S.inbox.length?S.inbox.map((m,ix)=>`<div class="row">${fl(m.from)}<div class="grow"><h3>${esc(D.countries[m.from][0])}</h3><p>${m.k==='paix'?'Propose un traité de paix.':'Propose une alliance militaire.'}</p></div></div><div class="acts" style="margin:-4px 0 12px"><button class="pri" data-ok="${ix}">Accepter</button><button data-no="${ix}">Refuser</button></div>`).join(''):'<p style="color:var(--mute)">Aucun message diplomatique.</p>';
   }
   mb.innerHTML=h;mb.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
    if(d.w)CMD.war(d.w);if(d.pz){if(CMD.peace(d.pz)==='wait')toast('Attendez un jour avant une nouvelle proposition.')}if(d.al){if(CMD.ally(d.al)==='wait')toast('Attendez un jour avant une nouvelle proposition.')}if(d.br)CMD.breakA(d.br);
@@ -937,7 +1088,7 @@ function renderModal(){
  if(k==='heroes'){
   const used=S.heroes.filter(x=>x.army).length,slots=2+S.bonusSlots;
   h+=`<p style="margin-top:0;color:var(--mute)">Généraux déployés ${used}/${slots}. Un général gagne de l’expérience au combat et monte en niveau (+5 % par niveau).${mctx.army?' Choisissez un général pour cette armée.':' Sélectionnez une armée puis « Général » pour l’affecter.'}</p>`;
-  h+=S.heroes.map(x=>{const a=x.army?S.A.find(y=>y.id===x.army):null;const hurt=x.hurt>S.h;return `<div class="row">${portrait(x)}<div class="grow"><h3>${esc(x.n)} · niv. ${x.lvl}</h3><p>${x.e} · XP ${x.xp}/${100*x.lvl}</p><p>${a?`Commande la ${ord(a.no)} armée`:hurt?`Blessé, disponible dans ${x.hurt-S.h} h`:'Disponible'}</p></div>${mctx.army?(x.army===mctx.army?`<button data-off="${x.id}">Retirer</button>`:`<button class="pri" data-on="${x.id}" ${hurt||(used>=slots&&!x.army)?'disabled':''}>Affecter</button>`):(x.army?`<button data-off="${x.id}">Retirer</button>`:'')}</div>`}).join('');
+  h+=S.heroes.map(x=>{const a=x.army?S.A.find(y=>y.id===x.army):null;const hurt=x.hurt>S.h;return `<div class="row">${ART.portrait(x.n,S.me)}<div class="grow"><h3>${esc(x.n)} · niv. ${x.lvl}</h3><p>${x.e} · XP ${x.xp}/${100*x.lvl}</p><p>${a?`Commande la ${ord(a.no)} armée`:hurt?`Blessé, disponible dans ${x.hurt-S.h} h`:'Disponible'}</p></div>${mctx.army?(x.army===mctx.army?`<button data-off="${x.id}">Retirer</button>`:`<button class="pri" data-on="${x.id}" ${hurt||(used>=slots&&!x.army)?'disabled':''}>Affecter</button>`):(x.army?`<button data-off="${x.id}">Retirer</button>`:'')}</div>`}).join('');
   mb.innerHTML=h;mb.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.on)CMD.hero(b.dataset.on,mctx.army);if(b.dataset.off)CMD.hero(b.dataset.off,null);renderModal()};return;
  }
  if(k==='spy'){
@@ -952,7 +1103,7 @@ function renderModal(){
  if(k==='rank'){
   const cs=Object.keys(S.n).sort((a,b)=>points(b)-points(a));const tot=S.P.reduce((s,p,i)=>s+(PV(i).c?3:1),0);
   h+=`<p style="margin-top:0;color:var(--mute)">Victoire : contrôler 60 % des points (${Math.ceil(tot*.6)} sur ${tot}). Une capitale vaut 3 points, une province 1.</p>`;
-  h+=cs.map((c,ix)=>`<div class="row"><b style="width:26px">${ix+1}</b><span class="flag" style="background:${D.countries[c][1]}"></span><div class="grow"><h3>${esc(D.countries[c][0])}${c===S.me?' (vous)':''}</h3><div class="bar"><i style="width:${100*points(c)/tot/.6}%"></i></div></div><b>${S.n[c].alive?points(c):'éliminé'}</b></div>`).join('');
+  h+=cs.map((c,ix)=>`<div class="row"><b style="width:26px">${ix+1}</b>${fl(c)}<div class="grow"><h3>${esc(D.countries[c][0])}${c===S.me?' (vous)':''}</h3><div class="bar"><i style="width:${100*points(c)/tot/.6}%"></i></div></div><b>${S.n[c].alive?points(c):'éliminé'}</b></div>`).join('');
   mb.innerHTML=h;mb.onclick=null;return;
  }
  if(k==='filters'){

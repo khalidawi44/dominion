@@ -1,8 +1,8 @@
 // Dominion Empire : mises à jour automatiques et mode hors ligne
 // Stratégie : réseau d'abord (toujours la dernière version publiée),
 // copie en cache pour jouer sans connexion.
-const V = 'dominion-v2';
-const CORE = ['./', 'index.html', 'maps.json', 'manifest.webmanifest', 'icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'dominion-v3';
+const CORE = ['./', 'index.html', 'maps.json', 'art.js', 'manifest.webmanifest', 'icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
